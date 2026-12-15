@@ -7,6 +7,10 @@ function Navbar() {
         <Link to="/" className="navbar-brand">
           Fake Store
         </Link>
+
+        <Link to="/products/new" className="navbar-link">
+          + Add product
+        </Link>
       </div>
     </header>
   );

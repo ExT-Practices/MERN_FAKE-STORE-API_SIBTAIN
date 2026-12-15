@@ -1,10 +1,10 @@
 const BASE_URL = "https://fakestoreapi.com";
 
-async function fetchJSON(path) {
+async function fetchJSON(path, options = {}) {
   let response;
 
   try {
-    response = await fetch(BASE_URL + path);
+    response = await fetch(BASE_URL + path, options);
   } catch {
     throw new Error("Network error: couldn't reach the server. Check your internet connection.");
   }
@@ -22,6 +22,14 @@ async function fetchJSON(path) {
   return JSON.parse(text);
 }
 
+function sendJSON(path, method, data) {
+  return fetchJSON(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}
+
 export function getAllProducts() {
   return fetchJSON("/products");
 }
@@ -36,4 +44,20 @@ export function getProductsByCategory(category) {
 
 export function getProductById(id) {
   return fetchJSON(`/products/${id}`);
+}
+
+export function createProduct(product) {
+  return sendJSON("/products", "POST", product);
+}
+
+export function updateProduct(id, product) {
+  return sendJSON(`/products/${id}`, "PUT", product);
+}
+
+export function patchProduct(id, changes) {
+  return sendJSON(`/products/${id}`, "PATCH", changes);
+}
+
+export function deleteProduct(id) {
+  return fetchJSON(`/products/${id}`, { method: "DELETE" });
 }
